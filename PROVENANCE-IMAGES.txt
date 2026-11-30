@@ -1,0 +1,12 @@
+IMAGES ET TEXTES DES SCÈNES — À LIRE
+
+Ce dossier regroupe des copies retrouvées dans le dossier Drive « Scene Beauté » : 16 images et le texte original complet. Les originaux n'ont pas été déplacés ni modifiés.
+
+Classement : le numéro du dossier correspond au numéro « JSON » inscrit dans le nom original des images et dans le fichier texte. Dans chaque dossier, les images 01 à 04 correspondent aux rubriques SCÈNE 1 à 4 du fichier texte. Les textes par dossier sont extraits du texte original, dont une copie intégrale figure à la racine.
+
+Attention avant utilisation : le classement JSON 1 à 4 en regard de GABARIT 1 à 4 est fondé sur les numéros de la source ; l'équivalence exacte avec les dernières versions des gabarits n'est pas confirmée. En particulier, le texte et l'image JSON 1 scène 1 montrent un professionnel qui commence à travailler, alors que le contrat actuel T1 demande de filmer avant le début de la prestation. Vérifier les consignes et les durées avec les gabarits actuels avant de les montrer aux clients. Les images et textes retrouvés ne constituent pas, à eux seuls, une preuve qu'ils ont été testés dans les dernières versions.
+
+Le fichier source contient uniquement JSON 1 à 4. Aucun cinquième ensemble d'images et de textes n'a été ajouté à ce dossier.
+
+Source : https://drive.google.com/drive/folders/1DF5H0AW_MF39kZpEy1o_SCRLdwdICgEp
+Gabarits actuels : https://github.com/bigmisericorde-blip/vitrine-video-gabarits-t1-t4

@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "template_id": "BEAUTE-T4",
+  "objectif": "Aider à choisir un produit ou un service de beauté.",
+  "questions": [
+    {
+      "id": "nom",
+      "libelle": "Comment s’appelle ton activité ?",
+      "obligatoire": true,
+      "destinations": [
+        "signature"
+      ]
+    },
+    {
+      "id": "lieu",
+      "libelle": "Dans quelle ville travailles-tu ?",
+      "obligatoire": true,
+      "destinations": [
+        "signature"
+      ]
+    },
+    {
+      "id": "telephone",
+      "libelle": "Quel est ton numéro WhatsApp ou téléphone ?",
+      "obligatoire": true,
+      "destinations": [
+        "signature_apres_accord"
+      ]
+    },
+    {
+      "id": "prix",
+      "libelle": "À partir de combien coûtent vos services ?",
+      "obligatoire": false,
+      "destinations": [
+        "signature_apres_confirmation"
+      ],
+      "placeholder": "Nos services commencent à partir de..."
+    }
+  ]
+}
