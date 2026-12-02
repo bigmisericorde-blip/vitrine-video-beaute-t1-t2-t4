@@ -31,15 +31,14 @@
     <form class="card form-flow" id="testForm" autocomplete="off">
       <div class="fiche-group"><p class="kicker">01 · TES INFORMATIONS</p><p class="note" id="loadStatus" role="status">Préparation du parcours… Si les boutons restent gris, recharge la page.</p><div id="commercialFields">
           <div><label for="salon">Comment s’appelle ton activité ?</label><input type="text" id="salon" name="salon" maxlength="32" placeholder="Ex. Beauté Awa" aria-describedby="hint-salon" required><small id="hint-salon">Obligatoire. Exemple fictif : Beauté Awa.</small></div>
-          <div><label for="service">Quel service veux-tu présenter ?</label><input type="text" id="service" name="service" maxlength="34" placeholder="Ex. Pose de vernis" aria-describedby="hint-service" required><small id="hint-service">Obligatoire. Exemple : une pose de vernis.</small></div>
-          <div><label for="outil">Qu’utilises-tu pour faire ce service ?</label><input type="text" id="outil" name="outil" maxlength="60" placeholder="Ex. Un pinceau" aria-describedby="hint-outil"><small id="hint-outil">Facultatif. Exemple : un pinceau, un peigne ou tes mains.</small></div>
-          <div><label for="ville">Dans quelle ville travailles-tu ?</label><input type="text" id="ville" name="ville" maxlength="32" placeholder="Ex. Cotonou" aria-describedby="hint-ville"><small id="hint-ville">Facultatif. Exemple : Cotonou.</small></div>
-          <div><label for="contact">Quel est ton numéro WhatsApp ou téléphone ?</label><input type="tel" id="contact" name="contact" maxlength="30" placeholder="Ex. +229 01 00 00 00 00" aria-describedby="hint-contact"><small id="hint-contact">Facultatif. Ajoute l’indicatif international. Numéro d’exemple fictif.</small></div>
+          <div><label for="ville">Dans quelle ville travailles-tu ?</label><input type="text" id="ville" name="ville" maxlength="32" placeholder="Ex. Cotonou" aria-describedby="hint-ville" required><small id="hint-ville">Obligatoire. Exemple : Cotonou.</small></div>
+          <div><label for="contact">Quel est ton numéro WhatsApp ou téléphone ?</label><input type="tel" id="contact" name="contact" maxlength="30" placeholder="Ex. +229 01 00 00 00 00" aria-describedby="hint-contact" required><small id="hint-contact">Obligatoire. Ajoute l’indicatif international. Numéro d’exemple fictif.</small></div>
           <div id="channelRow" hidden><label for="canal">Utiliser ce numéro pour</label><select id="canal" name="canal" disabled><option value="telephone">Téléphone</option><option value="whatsapp">WhatsApp</option></select></div>
-          <div><label for="prix">À partir de quel prix proposes-tu ce service ?</label><input type="text" id="prix" name="prix" maxlength="18" placeholder="Ex. 2 500" aria-describedby="hint-prix" inputmode="numeric"><small id="hint-prix">Facultatif. Montant en FCFA, sans inventer de prix.</small></div>
+          <div><label for="prix">À partir de combien coûtent vos services ?</label><input type="text" id="prix" name="prix" maxlength="18" placeholder="Nos services commencent à partir de..." aria-describedby="hint-prix" inputmode="numeric"><small id="hint-prix">Facultatif. Montant en FCFA, sans inventer de prix.</small></div>
         </div>
         <label class="check" id="confirmation" hidden><input type="checkbox" id="contactConfirme"><span>Je confirme que je peux communiquer ce numéro.</span></label>
-        <p class="note">Le numéro est facultatif. Si tu le renseignes, il apparaît à la fin du film et une action est proposée à côté du lecteur.</p>
+        <label class="check" id="prixConfirmation" hidden><input type="checkbox" id="prixConfirme"><span>Je confirme ce prix de départ et sa monnaie.</span></label>
+        <p class="note">Avec ton accord, le numéro apparaît à la fin du film. Le prix de départ est facultatif.</p>
       </div>
       <div class="fiche-group"><p class="kicker">02 · CONSIGNES DE TOURNAGE</p>
         <label for="metier">Adapter les exemples à ton activité</label><select id="metier" name="metier"></select>

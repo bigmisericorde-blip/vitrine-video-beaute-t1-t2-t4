@@ -35,6 +35,7 @@ export function contactDestination(canal,str){
 }
 export function normalizeVisual(raw,config,fontMeta){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Fiche manquante.');
+  raw={...raw,service:'',outil:'',geste:'',preuve:'',accroche:''};
   const r={},glyphs=new Set(fontMeta.glyphs),signGlyphs=new Set(fontMeta.sans.glyphs);
   for(const id of INPUT_IDS){
     const rule=[...config.fields,...config.engine_fields].find(x=>x.id===id); const s=text(raw[id],rule.question).replace(/\u2011/gu,'-');
@@ -46,7 +47,7 @@ export function normalizeVisual(raw,config,fontMeta){
   const choix=config.engine_fields.find(f=>f.id==='canal').options.map(x=>x[0]);
   const c=raw.canal??'aucun';if(!choix.includes(c))throw Error('Sélectionne un moyen de réservation.');
   if(r.prix&&raw.prixMode!==undefined&&!['fixe','minimum'].includes(raw.prixMode))throw Error('Choisis un tarif exact ou un minimum.');
-  r.prixMode=r.prix&&raw.prixMode==='minimum'?'minimum':'fixe';
+  r.prixMode=r.prix?'minimum':'fixe';
   r.tarif=price(r.prix,r.prixMode);r.canal=c;
   r.numero=text(raw.numero,'Numéro');
   if(r.numero && !/^\+[1-9]\d{7,14}$/.test(r.numero))throw Error('Numéro : format international invalide.');

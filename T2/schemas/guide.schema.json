@@ -39,23 +39,11 @@
             "pattern": "^S[1-4]$"
           },
           "question_links": {
-            "oneOf": [
-              {
-                "const": [
-                  "service"
-                ]
-              },
-              {
-                "const": [
-                  "service",
-                  "outil"
-                ]
-              }
-            ]
+            "const": []
           },
           "contexte": {
             "type": "string",
-            "pattern": "\\{service\\}"
+            "minLength": 1
           },
           "a_filmer": {
             "type": "array",

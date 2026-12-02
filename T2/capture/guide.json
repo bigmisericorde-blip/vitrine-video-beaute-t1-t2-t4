@@ -22,10 +22,8 @@
       "question_relecture": "Le plan de départ correspond-il aux images ?",
       "fixture_path": "fixtures/media/S1.mp4",
       "exemple": "Voici le départ.",
-      "contexte": "La prestation : {service}",
-      "question_links": [
-        "service"
-      ]
+      "contexte": "Montre le point de départ.",
+      "question_links": []
     },
     {
       "n": 2,
@@ -43,12 +41,8 @@
       "question_relecture": "Voit-on bien le geste choisi ?",
       "fixture_path": "fixtures/media/S2.mp4",
       "exemple": "Voici le geste.",
-      "contexte": "Prestation : {service} · Montre le geste en cours.",
-      "question_links": [
-        "service",
-        "outil"
-      ],
-      "contexte_outil": "Pendant ton travail, essaie de montrer : {outil}."
+      "contexte": "Montre le geste en cours.",
+      "question_links": []
     },
     {
       "n": 3,
@@ -65,10 +59,8 @@
       "question_relecture": "Le détail est-il net et bien visible ?",
       "fixture_path": "fixtures/media/S3.mp4",
       "exemple": "Regarde ce détail.",
-      "contexte": "Prestation : {service} · Montre un détail bien visible.",
-      "question_links": [
-        "service"
-      ]
+      "contexte": "Montre un détail bien visible.",
+      "question_links": []
     },
     {
       "n": 4,
@@ -86,10 +78,8 @@
       "question_relecture": "Comprend-on le résultat sans texte ni musique ?",
       "fixture_path": "fixtures/media/S4.mp4",
       "exemple": "Voilà le résultat.",
-      "contexte": "Résultat : {service} · {framing}",
-      "question_links": [
-        "service"
-      ]
+      "contexte": "Montre le résultat · {framing}",
+      "question_links": []
     }
   ],
   "screens": [

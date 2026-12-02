@@ -1,7 +1,7 @@
 # Vitrine Vidéo · COIFFURE‑T2
 
 ## Révision des contrôles de liaison
-Le rendu T2 existant anime déjà les réponses avec l’habillage et ses quatre variantes musicales. Le test `node tools/test-reponses-motion.mjs` vérifie les destinations, les quatre variantes et les valeurs facultatives vides. Aucun changement de style n’a été apporté au moteur T2. Voir `MATRICE-LIAISONS-MOTION.md`.
+Le rendu T2 existant anime déjà les réponses avec l’habillage et ses quatre variantes musicales. Les anciens tests de liaison et captures de conformité concernent une version antérieure et doivent être adaptés avant réutilisation. Aucun changement de style n’a été apporté au moteur T2. Voir `MATRICE-LIAISONS-MOTION.md`.
 
 
 **Référence onglerie validée :** le film de démonstration intègre une voix synthétique. L’import d’une voix personnelle dans le moteur est facultatif ; la démonstration est un montage distinct. Les guides, le plan et les quatre fonds sont conservés. Les essais sur navigateur utilisent des prises factices ; aucun appareil physique n’a été testé.
@@ -15,7 +15,7 @@ Le rendu T2 existant anime déjà les réponses avec l’habillage et ses quatre
 3. Valider le **départ**, le **geste**, le **détail** et le **résultat**. Une prise ne représente un avant que si elle précède réellement le travail. Avec trois vidéos, reprendre S2 pour S3 seulement si le détail recadré est lisible à la relecture. Le micro est facultatif ; le son original est écoutable en relecture, pas copié dans le film de production.
 4. Le bouton **Télécharger le MP4** livre le même fichier que le lecteur : 720 × 1280, 30 s, 900 images, H.264 + AAC-LC 48 kHz stéréo. Une musique et, seulement si le client l’importe, une voix personnelle mixée. Télécharger avant de quitter l’onglet : les prises ne sont pas enregistrées ailleurs.
 
-La fiche comporte six questions générales : nom et service obligatoires ; outil utilisé, ville, numéro et prix de départ facultatifs. La réponse sur l’outil aide le guide du geste et apparaît dans le film lorsqu’elle est renseignée. Le numéro indiqué apparaît en fin de film et un lien de contact correspondant est proposé à côté du lecteur ; le tarif saisi est présenté « À partir de ». Les exemples sont fictifs. Les consignes de tournage sont séparées.
+La fiche comporte quatre questions comme T4 : nom de l’activité, ville et numéro obligatoires ; prix de départ facultatif. Le numéro est diffusé après autorisation et le tarif après confirmation, avec « À partir de ». Le service et l’outil ne sont plus demandés ni injectés dans le film. Les consignes de tournage sont séparées.
 
 ## Pour reprendre le travail
 
@@ -23,7 +23,7 @@ La fiche comporte six questions générales : nom et service obligatoires ; outi
 - [Douze écrans et règles de capture](docs/12-ecrans.md) · [Crédits et droits](CREDITS.md).
 - `config/template.json` est le canonique du candidat. L’étalon R04 approuvé et les prises de revue restent à part : leur empreinte de référence est conservée, leurs fichiers ne sont pas dans le lot. Le film d’onglerie validé est fourni séparément ; voir les crédits.
 
-La nouvelle recette sur six questions figure dans `conformance/Recette-six-questions.json` ; les autres preuves de `conformance/` sont historiques et ne prouvent pas cette révision. Les mires ne sont pas des vidéos de clientèle ; les droits des images utilisées pour les aperçus séparés ne s’étendent pas automatiquement aux prises des utilisateurs.
+Les recettes et fichiers de `conformance/` sont historiques et ne prouvent pas cette révision à quatre questions. Deux exports navigateur sur prises synthétiques ont été décodés, avec et sans prix, et les liaisons ont été contrôlées ; aucun appareil physique n’a été testé. Les mires ne sont pas des vidéos de clientèle ; les droits des images utilisées pour les aperçus séparés ne s’étendent pas automatiquement aux prises des utilisateurs.
 
 
 ## Deux finitions selon la prestation

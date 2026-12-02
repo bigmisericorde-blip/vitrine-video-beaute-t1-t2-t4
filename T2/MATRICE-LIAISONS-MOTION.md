@@ -16,20 +16,18 @@ Prises : S1 départ 6 s, S2 geste 7 s, S3 détail 7 s, S4 résultat 7 s. `config
 
 Les textes `geste`, `detail`, `resultat` et `cta` peuvent être des textes dérivés/fixes, pas des réponses supplémentaires. P12 démarre à l’image 792 ; ses entrées `nom/service/lieu_prix/action/contact` sont décalées de 0/6/12/18/24 images et durent 12 images chacune, puis restent visibles jusqu’à la fin selon présence du champ. L’entrée par masque et déplacement appartient au code ; les délais sont lus dans `plan.design.motion.lockup_reponses`. Polices : Pinyon Script, DM Serif Display, Plus Jakarta Sans. Les moments de l’ouverture et des autres compositions sont définis dans le moteur ; tout n’est pas encore déclaratif.
 
-## T2 — 6 champs, variantes A/B/C/D
+## T2 — 4 questions, variantes A/B/C/D
 
-Questions `formulaire/questions.json`, guide `capture/guide.json`, plan de prises `ingenierie/plan.json`, habillage `formulaire/habillage.json`, moteur `assets/render.worker.mjs` et `assets/texte/modele-visuel.mjs`.
+Questions : `formulaire/questions.json` ; guide : `capture/guide.json` ; montage : `assets/texte/modele-visuel.mjs`.
 
-| Champ | Guide | Bloc du film |
-|---|---|---|
-| `salon` obligatoire | — | signature à partir de l’image 830–840 selon la variante, jusqu’à 900 |
-| `service` obligatoire | S1–S4 | révélation à partir de 602–607 jusqu’à 714 |
-| `outil` facultatif | S2 | geste à partir de 165–172 jusqu’à 270 |
-| `ville` facultatif | — | signature avec nom à partir de 830–840 |
-| `prix` facultatif | — | signature après formatage « À partir de … FCFA » |
-| `contact` facultatif | — | numéro en signature après confirmation et choix du canal |
+| Champ | Film |
+|---|---|
+| Nom obligatoire | Signature finale |
+| Ville obligatoire | Signature finale |
+| Téléphone obligatoire | Numéro en signature après autorisation ; lien selon canal |
+| Prix de départ facultatif | « À partir de … FCFA » après confirmation |
 
-La musique A/B/C/D choisit aussi les repères éditoriaux de la variante : les entrées, contrôlées dans `habillage.json`, ne sont pas des sous-titres de voix. Les entrées font 7 images dans la configuration courante ; les légendes hors fin ont une sortie de 4 images, la signature tient jusqu’à 900. Dancing Script et Plus Jakarta Sans sont les polices chargées par ce moteur. Le film peut ouvrir sur S4, puis revenir à S1 : la chronologie d’un film n’est pas l’ordre des écrans. Les phrases fixes de transition sont distinctes des données saisies.
+Le service et l’outil ne sont plus demandés et restent vides ; le guide conserve les quatre prises, et le montage ses variantes et sa temporalité.
 
 ## T3 — 6 champs, scènes à durée variable
 
@@ -46,7 +44,7 @@ La musique A/B/C/D choisit aussi les repères éditoriaux de la variante : les e
 
 Les blocs commencent à 10 % de la prise, sont révélés par masque de gauche à droite en 12 images, avec 5 images entre réponses. En S1–S3, ils se terminent à 95 % avec un fondu de sortie sur 6 images ; en S4, les informations restent visibles jusqu’à la dernière image. La validation impose que toutes les réponses puissent apparaître même pour une scène de 60 images. S3 ne déclare aucune réponse. Manrope est utilisée pour le texte commercial et les sous-titres éventuels, fournis et horodatés par le client ; il n’y a pas de transcription automatique.
 
-## T4 — 8 champs, scènes à durée variable
+## T4 — ancienne matrice historique (ne décrit pas la fiche actuelle)
 
 `formulaire/questions.json`, `capture/guide.json`, `plan-montage.json` (schéma `/2`) et `render.worker.mjs`. Les repères ci-dessous sont ceux d’une timeline de référence de 900 images ; ils sont adaptés à la durée de chaque prise. Les sources restent à 1×.
 

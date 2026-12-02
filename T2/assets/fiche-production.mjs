@@ -15,10 +15,9 @@ async function init(){
     if(!input||!label||!hint)throw Error('La fiche et son contrat ne correspondent pas.');
     label.textContent=field.question;hint.textContent=field.hint||'';
     input.required=Boolean(field.required);input.maxLength=field.max;
-    input.placeholder=field.example?'Ex. '+field.example:'';
+    input.placeholder=field.placeholder||(field.example?'Ex. '+field.example:'');
     controls[field.id]=input;
   }
-  document.querySelector('label[for=prix]').textContent='Quel prix veux-tu afficher pour ce service ?';
   const channel=$('channelRow');controls.canal=$('canal');
   const check=$('contactConfirme');
   for(const [key,title] of Object.entries(framing))$('framing').add(new Option(title,key));
@@ -26,10 +25,12 @@ async function init(){
     const isDemo=$('source').value==='demo',hasContact=Boolean(controls.contact.value.trim())&&!isDemo;
     channel.hidden=!hasContact;controls.canal.disabled=!hasContact;
     $('confirmation').hidden=!hasContact;check.required=hasContact;check.disabled=!hasContact;
-    controls.contact.disabled=isDemo;
+    controls.contact.disabled=false;
+    $('prixConfirmation').hidden=!controls.prix.value.trim();$('prixConfirme').required=Boolean(controls.prix.value.trim());
     $('sampleNote').hidden=!isDemo;$('consentClient').hidden=isDemo;$('checkedCase').required=!isDemo;
     controls.contact.inputMode='tel';
   };
+  controls.prix.addEventListener('input',renderConditions);
   for(const c of [controls.contact,$('source')])c.addEventListener(c===controls.contact?'input':'change',renderConditions);
   const fill=(a)=>{
     for(const [key,input] of Object.entries(controls))input.value=a[key]??(key==='canal'?'telephone':'');
@@ -40,7 +41,6 @@ async function init(){
   const old=restoreFiche(ticket,core);profiles.populate(metier,old?.metier||'manucure');if(old)fill(old);else renderConditions();
   const refreshProfile=()=>{
     const p=profiles.get(metier.value);
-    controls.service.placeholder='Ex. '+p.services[0];
     $('gallery').href=href('ecrans.html',old?ticket:null,{metier:p.id});
   };
   metier.addEventListener('change',refreshProfile);refreshProfile();
@@ -48,9 +48,9 @@ async function init(){
     try{
       const rows=await readJson('formulaire/exemples.json');
       const p=profiles.get(metier.value);
-      fill({...rows.examples[0].answers,service:p.services[0],source:'demo',contact:'',contactConfirme:false});
+      fill({...rows.examples[0].answers,ville:'Ville exemple',source:'demo',contact:'+229 01 00 00 00 00',contactConfirme:false});
       $('formAlert').textContent='Fiche fictive chargée. Les clips fournis sont des mires de test, pas une prestation réelle.';
-      $('service').focus();
+      $('salon').focus();
     }catch{$('formAlert').textContent='La fiche d’exemple n’a pas chargé.';}
   };
   form.addEventListener('submit',e=>{
@@ -58,7 +58,8 @@ async function init(){
     try{
       const source=$('source').value;
       if(source==='client'&&!$('checkedCase').checked)throw Error('Confirme que tu as l’autorisation d’utiliser les prises.');
-      const raw={...Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])),geste:'',preuve:'',accroche:'',prixMode:'fixe',canal:source==='client'&&controls.contact.value.trim()?controls.canal.value:'aucun',metier:metier.value,source,framing:$('framing').value,contactConfirme:check.checked};
+      if(controls.prix.value.trim()&&!$('prixConfirme').checked)throw Error('Confirme le prix de départ et sa monnaie.');
+      const raw={...Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value])),service:'',outil:'',geste:'',preuve:'',accroche:'',prixMode:'minimum',canal:source==='client'&&controls.contact.value.trim()?controls.canal.value:'aucun',metier:metier.value,source,framing:$('framing').value,contactConfirme:check.checked};
       const saved=saveFiche(normalizeFiche(raw,core),core,ticket);
       location.assign(href('simulation.html',saved));
     }catch(err){$('formAlert').textContent=err.message;$('formAlert').focus();}

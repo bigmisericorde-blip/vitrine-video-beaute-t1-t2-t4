@@ -16,8 +16,8 @@
     },
     "fields": {
       "type": "array",
-      "minItems": 6,
-      "maxItems": 6,
+      "minItems": 4,
+      "maxItems": 4,
       "items": {
         "type": "object",
         "required": [
@@ -32,8 +32,6 @@
           "id": {
             "enum": [
               "salon",
-              "service",
-              "outil",
               "ville",
               "contact",
               "prix"
@@ -77,7 +75,7 @@
         {
           "properties": {
             "id": {
-              "const": "service"
+              "const": "ville"
             },
             "required": {
               "const": true
@@ -87,30 +85,10 @@
         {
           "properties": {
             "id": {
-              "const": "outil"
-            },
-            "required": {
-              "const": false
-            }
-          }
-        },
-        {
-          "properties": {
-            "id": {
-              "const": "ville"
-            },
-            "required": {
-              "const": false
-            }
-          }
-        },
-        {
-          "properties": {
-            "id": {
               "const": "contact"
             },
             "required": {
-              "const": false
+              "const": true
             }
           }
         },
@@ -128,8 +106,8 @@
     },
     "engine_fields": {
       "type": "array",
-      "minItems": 4,
-      "maxItems": 4
+      "minItems": 6,
+      "maxItems": 6
     },
     "capteurs": {
       "type": "array",

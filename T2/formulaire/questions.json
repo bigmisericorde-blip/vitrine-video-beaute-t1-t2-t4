@@ -19,42 +19,11 @@
       ]
     },
     {
-      "id": "service",
-      "group": "preuve",
-      "question": "Quel service veux-tu présenter ?",
-      "hint": "Obligatoire. Exemple : une pose de vernis.",
-      "required": true,
-      "min": 2,
-      "max": 34,
-      "example": "Pose de vernis",
-      "display": "Révélation · nom de la prestation",
-      "render_targets": [
-        "reveal.service"
-      ]
-    },
-    {
-      "id": "outil",
-      "group": "geste",
-      "question": "Qu’utilises-tu pour faire ce service ?",
-      "hint": "Facultatif. Exemple : un pinceau, un peigne ou tes mains.",
-      "required": false,
-      "min": 0,
-      "max": 60,
-      "example": "Un pinceau",
-      "render_targets": [
-        "work.tool"
-      ],
-      "guide_targets": [
-        "S2"
-      ],
-      "display": "Prise du geste · texte dans la vidéo et consigne"
-    },
-    {
       "id": "ville",
       "group": "offre",
       "question": "Dans quelle ville travailles-tu ?",
-      "hint": "Facultatif. Exemple : Cotonou.",
-      "required": false,
+      "hint": "Obligatoire. Exemple : Cotonou.",
+      "required": true,
       "min": 2,
       "max": 32,
       "example": "Cotonou",
@@ -67,11 +36,11 @@
       "id": "contact",
       "group": "offre",
       "question": "Quel est ton numéro WhatsApp ou téléphone ?",
-      "required": false,
+      "required": true,
       "min": 0,
       "max": 30,
       "example": "+229 01 00 00 00 00",
-      "hint": "Facultatif. Ajoute l’indicatif international. Numéro d’exemple fictif.",
+      "hint": "Obligatoire. Ajoute l’indicatif international et autorise sa diffusion.",
       "render_targets": [
         "number"
       ],
@@ -80,8 +49,8 @@
     {
       "id": "prix",
       "group": "offre",
-      "question": "À partir de quel prix proposes-tu ce service ?",
-      "hint": "Facultatif. Montant en FCFA, sans inventer de prix.",
+      "question": "À partir de combien coûtent vos services ?",
+      "hint": "Facultatif. Prix de départ en FCFA ; confirme-le avant affichage.",
       "required": false,
       "min": 1,
       "max": 18,
@@ -89,13 +58,14 @@
       "display": "Signature de fin · tarif minimum confirmé",
       "render_targets": [
         "price"
-      ]
+      ],
+      "placeholder": "Nos services commencent à partir de..."
     }
   ],
   "conditional": [
     {
       "id": "canal",
-      "condition": "contact non vide en mode client",
+      "condition": "contact renseigné en mode client",
       "required": true,
       "choices": [
         "telephone",
@@ -104,14 +74,21 @@
     },
     {
       "id": "contactConfirme",
-      "condition": "contact non vide en mode client",
+      "condition": "contact renseigné en mode client",
       "required": true,
       "type": "boolean",
-      "label": "Cette destination est vérifiée et j’ai le droit de la communiquer."
+      "label": "J’autorise l’affichage de ce numéro."
+    },
+    {
+      "id": "prixConfirme",
+      "condition": "prix renseigné",
+      "required": true,
+      "type": "boolean",
+      "label": "Je confirme ce prix de départ et sa monnaie."
     },
     {
       "id": "prixMode",
-      "condition": "prix non vide",
+      "condition": "prix renseigné",
       "value": "minimum"
     }
   ],
@@ -142,6 +119,39 @@
     }
   ],
   "engine_fields": [
+    {
+      "id": "outil",
+      "group": "geste",
+      "question": "Qu’utilises-tu pour faire ce service ?",
+      "hint": "Facultatif. Exemple : un pinceau, un peigne ou tes mains.",
+      "required": false,
+      "min": 0,
+      "max": 60,
+      "example": "Un pinceau",
+      "render_targets": [
+        "work.tool"
+      ],
+      "guide_targets": [
+        "S2"
+      ],
+      "display": "Prise du geste · texte dans la vidéo et consigne",
+      "purpose": "Champ interne conservé pour compatibilité, non demandé à la clientèle."
+    },
+    {
+      "id": "service",
+      "group": "preuve",
+      "question": "Quel service veux-tu présenter ?",
+      "hint": "Obligatoire. Exemple : une pose de vernis.",
+      "required": false,
+      "min": 2,
+      "max": 34,
+      "example": "Pose de vernis",
+      "display": "Révélation · nom de la prestation",
+      "render_targets": [
+        "reveal.service"
+      ],
+      "purpose": "Champ interne conservé pour compatibilité, non demandé à la clientèle."
+    },
     {
       "id": "geste",
       "group": "preuve",
@@ -212,6 +222,6 @@
     "engine": "assets/render.worker.mjs",
     "number_of_scenes": 4,
     "number_of_capture_states": 12,
-    "note": "Les six questions sont générales beauté. L’outil facultatif guide la prise du geste et apparaît dans le montage ; nom, service, ville, numéro confirmé et prix alimentent également le montage."
+    "note": "Quatre questions comme T4 : nom, ville et numéro obligatoires, prix de départ facultatif ; numéro et prix sont diffusés après accord. Le service et l’outil ne sont plus demandés."
   }
 }

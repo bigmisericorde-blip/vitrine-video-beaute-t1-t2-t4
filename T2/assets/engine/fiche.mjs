@@ -1,13 +1,14 @@
 import {normalize,visualAnswers,ASSIST_ACTIONS} from '../texte/modele-visuel.mjs?v=t2-fiche-visible-3';
 import {framing,newId,validId} from './contract.mjs?v=t2-fiche-visible-3';
 
-const schema='vv.coiffure.fiche/2', prefix='vv-coiffure-fiche-2:', age=24*60*60*1000;
+const schema='vv.coiffure.fiche/3', prefix='vv-coiffure-fiche-3:', age=24*60*60*1000;
 export function normalizeFiche(raw,core){
   if(!raw||!['client','demo'].includes(raw.source)||!Object.hasOwn(framing,raw.framing))throw Error('Choisis l’origine des prises et le cadrage du résultat.');
   // Une simulation n'utilise jamais de coordonnées, même si une autre fiche les avait.
   const fields=normalize(raw.source==='demo'?{...raw,canal:'aucun',contact:'',contactConfirme:false}:raw,core.questions,core.font);
-  const rule=core.questions.fields.find(f=>f.id==='outil');
-  const input=raw.outil??'';
+  if(raw.source==='client'&&(!raw.contact||raw.contactConfirme!==true||!['whatsapp','telephone'].includes(raw.canal)))throw Error('Renseigne et autorise le numéro.');
+  const rule=core.questions.engine_fields.find(f=>f.id==='outil');
+  const input='';
   if(typeof input!=='string'||/[\p{Cc}\u202A-\u202E\u2066-\u2069<>]/u.test(input))throw Error('Indique simplement ce que tu utilises, sans caractères de contrôle.');
   const outil=input.normalize('NFC').replace(/\s+/gu,' ').trim();
   if(Array.from(outil).length>rule.max)throw Error(`La réponse sur ce que tu utilises doit contenir ${rule.max} caractères maximum.`);
